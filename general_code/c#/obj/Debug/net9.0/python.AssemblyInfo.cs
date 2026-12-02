@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("python")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79f3edf41929cd8ea3011324ff6c015b50484986")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68a4bbcb984cee1be451d47e7d0a88bc7ff48f26")]
 [assembly: System.Reflection.AssemblyProductAttribute("python")]
 [assembly: System.Reflection.AssemblyTitleAttribute("python")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

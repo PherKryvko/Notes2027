@@ -49,6 +49,25 @@ async def blocky(name: str, seconds: float) -> str:
 # Run one fake_call per entry in `seconds_list`, but never more than `limit`
 # at the same time. Return the results in the same order as seconds_list.
 # ---------------------------------------------------------------------------
+
+async def limited(seconds_list: list[float], limit: int):
+    gate = asyncio.Semaphore(limit)
+    
+    async def iterate(name, seconds):
+        async with gate:
+            return fake_call(name, seconds)
+
+    tasks =[]
+    
+    for i, s in enumerate(seconds_list):
+        tasks.append(i, s)
+        
+    return await asyncio.gather(*tasks)
+
+
+
+
+
 async def run_limited(seconds_list: list[float], limit: int) -> list[str]:
     gate = asyncio.Semaphore(limit)
 
@@ -76,6 +95,11 @@ async def simplified():
         tasks.append(method_to_list())
         
     return await asyncio.gather(*tasks)
+
+
+
+
+
         
 # ---------------------------------------------------------------------------
 # Drill 5: time limit with a fallback
@@ -95,8 +119,12 @@ async def with_fallback(seconds: float, limit: float) -> str:
 # Make tokens() an async generator that yields each word of `text` one at a
 # time, pausing 0.01 s (await asyncio.sleep) before each.
 # ---------------------------------------------------------------------------
-def tokens(text: str):
-    raise NotImplementedError  # TODO: this needs to become an async generator
+async def tokens(text: str):
+    words = text.split()
+    
+    for w in words:
+        await asyncio.sleep(0.01)
+        yield w
 
 
 # ---------------------------------------------------------------------------
